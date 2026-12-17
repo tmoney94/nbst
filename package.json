@@ -1,0 +1,15 @@
+{
+  "name": "no-but-seriously-though",
+  "private": true,
+  "version": "1.0.0",
+  "description": "GitHub Pages site for the No, But Seriously Though comedy podcast. The episode updater uses only Node built-ins.",
+  "type": "module",
+  "scripts": {
+    "update-episodes": "node scripts/update-episodes.mjs",
+    "update-episodes:dry": "node scripts/update-episodes.mjs --dry-run",
+    "update-episodes:test": "node scripts/update-episodes.mjs --self-test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
