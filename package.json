@@ -7,7 +7,10 @@
   "scripts": {
     "update-episodes": "node scripts/update-episodes.mjs",
     "update-episodes:dry": "node scripts/update-episodes.mjs --dry-run",
-    "update-episodes:test": "node scripts/update-episodes.mjs --self-test"
+    "update-episodes:test": "node scripts/update-episodes.mjs --self-test",
+    "update-socials": "node scripts/update-socials.mjs",
+    "update-socials:dry": "node scripts/update-socials.mjs --dry-run",
+    "update-socials:test": "node scripts/update-socials.mjs --self-test"
   },
   "engines": {
     "node": ">=20"
