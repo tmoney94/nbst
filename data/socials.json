@@ -1,0 +1,31 @@
+{
+  "updatedAt": "2026-12-25T00:00:00.000Z",
+  "facebook": {
+    "count": 105548,
+    "display": "105.5K",
+    "url": "https://www.facebook.com/p/No-But-Seriously-Though-61574437783732/"
+  },
+  "instagram": {
+    "count": 60059,
+    "display": "60K",
+    "url": "https://instagram.com/nobutseriouslythoughpod",
+    "manual": true
+  },
+  "tiktok": {
+    "count": 31848,
+    "display": "31.8K",
+    "url": "https://www.tiktok.com/@nobutseriouslythoughpod"
+  },
+  "youtube": {
+    "subscribers": 3420,
+    "subscribersDisplay": "3.42K",
+    "views": 1904306,
+    "viewsDisplay": "1.9M+",
+    "channelId": "UCTrw7TWzZTn3uN7phCRMxBA",
+    "url": "https://www.youtube.com/@nobutseriouslythoughpodcast"
+  },
+  "episodes": {
+    "count": 84,
+    "display": "84+"
+  }
+}

@@ -84,6 +84,96 @@ function showStatus(message, linkHref, linkText) {
   }
 }
 
+function positiveInt(value) {
+  const number = typeof value === 'string' ? Number(value.replace(/,/g, '')) : Number(value);
+  if (!Number.isFinite(number)) return 0;
+  const rounded = Math.round(number);
+  return rounded > 0 ? rounded : 0;
+}
+
+function stripTrailingZeros(value) {
+  return String(value).replace(/\.0+$/, '').replace(/(\.\d*?)0+$/, '$1');
+}
+
+function formatFollowers(count) {
+  const n = positiveInt(count);
+  if (!n) return '';
+  if (n >= 1_000_000) {
+    const millions = n / 1_000_000;
+    const digits = millions >= 10 ? 1 : 2;
+    return `${stripTrailingZeros(millions.toFixed(digits))}M`;
+  }
+  if (n >= 10_000) {
+    const thousands = Math.round((n / 1000) * 10) / 10;
+    return `${stripTrailingZeros(thousands.toFixed(1))}K`;
+  }
+  if (n >= 1000) {
+    const thousands = Math.round((n / 1000) * 100) / 100;
+    return `${stripTrailingZeros(thousands.toFixed(2))}K`;
+  }
+  return String(n);
+}
+
+function formatTotalAudience(count) {
+  const n = positiveInt(count);
+  if (!n) return '';
+  if (n >= 1000) return `${Math.floor(n / 1000)}K+`;
+  return `${n}+`;
+}
+
+function formatViews(count) {
+  const n = positiveInt(count);
+  if (!n) return '';
+  if (n >= 1_000_000) {
+    const millions = Math.floor(n / 100_000) / 10;
+    return `${stripTrailingZeros(millions.toFixed(1))}M+`;
+  }
+  if (n >= 1000) return `${Math.floor(n / 1000)}K+`;
+  return `${n}+`;
+}
+
+function setStat(name, value) {
+  if (!value) return;
+  const node = document.querySelector(`[data-stat="${name}"] .stat-num`);
+  if (node) node.textContent = value;
+}
+
+function applySocials(data) {
+  const facebook = positiveInt(data?.facebook?.count);
+  const instagram = positiveInt(data?.instagram?.count);
+  const tiktok = positiveInt(data?.tiktok?.count);
+  const youtubeSubs = positiveInt(data?.youtube?.subscribers);
+  const youtubeViews = positiveInt(data?.youtube?.views);
+  const episodes = positiveInt(data?.episodes?.count);
+
+  if (facebook && instagram && tiktok && youtubeSubs) {
+    setStat('total', formatTotalAudience(facebook + instagram + tiktok + youtubeSubs));
+  }
+  if (facebook) setStat('facebook', data.facebook.display || formatFollowers(facebook));
+  if (instagram) setStat('instagram', data.instagram.display || formatFollowers(instagram));
+  if (tiktok) setStat('tiktok', data.tiktok.display || formatFollowers(tiktok));
+  if (youtubeSubs) {
+    setStat('youtube', data.youtube.subscribersDisplay || formatFollowers(youtubeSubs));
+  }
+  if (youtubeViews) {
+    const note = document.querySelector('[data-stat-note="youtube-views"]');
+    const views = data.youtube.viewsDisplay || formatViews(youtubeViews);
+    if (note && views) note.textContent = `${views} total views`;
+  }
+  if (episodes) setStat('episodes', data.episodes.display || `${episodes}+`);
+}
+
+async function loadSocials() {
+  try {
+    const response = await fetch('./data/socials.json');
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    applySocials(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
 async function loadEpisodes() {
   const feature = document.querySelector('#episode-feature');
   const grid = document.querySelector('#episode-grid');
@@ -121,4 +211,5 @@ async function loadEpisodes() {
   }
 }
 
+loadSocials();
 loadEpisodes();
